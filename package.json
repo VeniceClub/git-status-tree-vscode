@@ -1,0 +1,817 @@
+{
+  "name": "git-status-tree",
+  "displayName": "Git Status Tree",
+  "description": "Colorful Git status icons in a dedicated file explorer, with file management, search, multi-selection, Git actions and optional native Explorer badges.",
+  "version": "2.0.0",
+  "publisher": "viper-tools",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "git status",
+    "git explorer",
+    "file explorer",
+    "file tree",
+    "source control",
+    "merge conflicts",
+    "staged",
+    "untracked",
+    "modified files",
+    "git icons",
+    "workspace",
+    "file management",
+    "git status tree",
+    "macos",
+    "版本控制",
+    "文件树"
+  ],
+  "main": "./src/extension.js",
+  "icon": "media/extension.png",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:gitStatusTree.files",
+    "onCommand:gitStatusTree.refresh",
+    "onCommand:gitStatusTree.toggleChanges",
+    "onCommand:gitStatusTree.toggleIgnored",
+    "onCommand:gitStatusTree.legend",
+    "onCommand:gitStatusTree.reveal",
+    "onView:gitStatusTree.explorer",
+    "onCommand:gitStatusTree.newFile",
+    "onCommand:gitStatusTree.newFolder",
+    "onCommand:gitStatusTree.rename",
+    "onCommand:gitStatusTree.delete",
+    "onCommand:gitStatusTree.copyTo",
+    "onCommand:gitStatusTree.moveTo",
+    "onCommand:gitStatusTree.copyPath",
+    "onCommand:gitStatusTree.copyRelativePath",
+    "onCommand:gitStatusTree.terminal",
+    "onCommand:gitStatusTree.stage",
+    "onCommand:gitStatusTree.unstage",
+    "onCommand:gitStatusTree.commit",
+    "onCommand:gitStatusTree.pull",
+    "onCommand:gitStatusTree.push",
+    "onCommand:gitStatusTree.diff",
+    "onCommand:gitStatusTree.history",
+    "onCommand:gitStatusTree.toggleFileIcons",
+    "onCommand:gitStatusTree.copy",
+    "onCommand:gitStatusTree.cut",
+    "onCommand:gitStatusTree.paste",
+    "onCommand:gitStatusTree.duplicate",
+    "onCommand:gitStatusTree.openToSide",
+    "onCommand:gitStatusTree.showInOS",
+    "onCommand:gitStatusTree.findInFolder",
+    "onCommand:gitStatusTree.searchFiles",
+    "onCommand:gitStatusTree.clearFilter",
+    "onCommand:gitStatusTree.sortFiles",
+    "onCommand:gitStatusTree.toggleHidden",
+    "onCommand:gitStatusTree.toggleCompact",
+    "onCommand:gitStatusTree.revealActive",
+    "onCommand:gitStatusTree.fetch"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Requires access to local Git metadata."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Requires an accessible Git working tree."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitStatusTree",
+          "title": "Git Status Tree",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitStatusTree": [
+        {
+          "id": "gitStatusTree.files",
+          "name": "%view.name%",
+          "visibility": "visible"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "gitStatusTree.explorer",
+          "name": "%view.explorer%",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitStatusTree.refresh",
+        "title": "%command.refresh%",
+        "category": "Git Status Tree",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitStatusTree.toggleChanges",
+        "title": "%command.toggleChanges%",
+        "category": "Git Status Tree",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "gitStatusTree.toggleIgnored",
+        "title": "%command.toggleIgnored%",
+        "category": "Git Status Tree",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "gitStatusTree.legend",
+        "title": "%command.legend%",
+        "category": "Git Status Tree",
+        "icon": "$(info)"
+      },
+      {
+        "command": "gitStatusTree.reveal",
+        "title": "%command.reveal%",
+        "category": "Git Status Tree",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "gitStatusTree.newFile",
+        "title": "%command.newFile%",
+        "category": "Git Status Tree",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "gitStatusTree.newFolder",
+        "title": "%command.newFolder%",
+        "category": "Git Status Tree",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "gitStatusTree.rename",
+        "title": "%command.rename%",
+        "category": "Git Status Tree",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "gitStatusTree.delete",
+        "title": "%command.delete%",
+        "category": "Git Status Tree",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "gitStatusTree.copyTo",
+        "title": "%command.copyTo%",
+        "category": "Git Status Tree",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "gitStatusTree.moveTo",
+        "title": "%command.moveTo%",
+        "category": "Git Status Tree",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "gitStatusTree.copyPath",
+        "title": "%command.copyPath%",
+        "category": "Git Status Tree",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "gitStatusTree.copyRelativePath",
+        "title": "%command.copyRelativePath%",
+        "category": "Git Status Tree",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "gitStatusTree.terminal",
+        "title": "%command.terminal%",
+        "category": "Git Status Tree",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "gitStatusTree.stage",
+        "title": "%command.stage%",
+        "category": "Git Status Tree",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitStatusTree.unstage",
+        "title": "%command.unstage%",
+        "category": "Git Status Tree",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "gitStatusTree.commit",
+        "title": "%command.commit%",
+        "category": "Git Status Tree",
+        "icon": "$(check)"
+      },
+      {
+        "command": "gitStatusTree.pull",
+        "title": "%command.pull%",
+        "category": "Git Status Tree",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitStatusTree.push",
+        "title": "%command.push%",
+        "category": "Git Status Tree",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitStatusTree.diff",
+        "title": "%command.diff%",
+        "category": "Git Status Tree",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitStatusTree.history",
+        "title": "%command.history%",
+        "category": "Git Status Tree",
+        "icon": "$(history)"
+      },
+      {
+        "command": "gitStatusTree.toggleFileIcons",
+        "title": "%command.toggleFileIcons%",
+        "category": "Git Status Tree",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "gitStatusTree.copy",
+        "title": "%command.copy%",
+        "category": "Git Status Tree",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "gitStatusTree.cut",
+        "title": "%command.cut%",
+        "category": "Git Status Tree",
+        "icon": "$(scissors)"
+      },
+      {
+        "command": "gitStatusTree.paste",
+        "title": "%command.paste%",
+        "category": "Git Status Tree",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "gitStatusTree.duplicate",
+        "title": "%command.duplicate%",
+        "category": "Git Status Tree",
+        "icon": "$(files)"
+      },
+      {
+        "command": "gitStatusTree.openToSide",
+        "title": "%command.openToSide%",
+        "category": "Git Status Tree",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "gitStatusTree.showInOS",
+        "title": "%command.showInOS%",
+        "category": "Git Status Tree",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "gitStatusTree.findInFolder",
+        "title": "%command.findInFolder%",
+        "category": "Git Status Tree",
+        "icon": "$(search)"
+      },
+      {
+        "command": "gitStatusTree.searchFiles",
+        "title": "%command.searchFiles%",
+        "category": "Git Status Tree",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "gitStatusTree.clearFilter",
+        "title": "%command.clearFilter%",
+        "category": "Git Status Tree",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "gitStatusTree.sortFiles",
+        "title": "%command.sortFiles%",
+        "category": "Git Status Tree",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "gitStatusTree.toggleHidden",
+        "title": "%command.toggleHidden%",
+        "category": "Git Status Tree",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "gitStatusTree.toggleCompact",
+        "title": "%command.toggleCompact%",
+        "category": "Git Status Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "gitStatusTree.revealActive",
+        "title": "%command.revealActive%",
+        "category": "Git Status Tree",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "gitStatusTree.fetch",
+        "title": "%command.fetch%",
+        "category": "Git Status Tree",
+        "icon": "$(cloud-download)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitStatusTree.newFile",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitStatusTree.newFolder",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitStatusTree.refresh",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitStatusTree.searchFiles",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "navigation@4"
+        },
+        {
+          "command": "gitStatusTree.clearFilter",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "2_filter@1"
+        },
+        {
+          "command": "gitStatusTree.toggleChanges",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "2_filter@2"
+        },
+        {
+          "command": "gitStatusTree.toggleIgnored",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "2_filter@3"
+        },
+        {
+          "command": "gitStatusTree.toggleHidden",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "2_filter@4"
+        },
+        {
+          "command": "gitStatusTree.sortFiles",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "3_display@1"
+        },
+        {
+          "command": "gitStatusTree.toggleCompact",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "3_display@2"
+        },
+        {
+          "command": "gitStatusTree.toggleFileIcons",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "3_display@3"
+        },
+        {
+          "command": "gitStatusTree.revealActive",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "3_display@4"
+        },
+        {
+          "command": "gitStatusTree.legend",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer)",
+          "group": "3_display@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitStatusTree.newFile",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository)",
+          "group": "1_create@1"
+        },
+        {
+          "command": "gitStatusTree.newFolder",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository)",
+          "group": "1_create@2"
+        },
+        {
+          "command": "gitStatusTree.diff",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == deletedFile)",
+          "group": "2_view@1"
+        },
+        {
+          "command": "gitStatusTree.history",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == deletedFile)",
+          "group": "2_view@2"
+        },
+        {
+          "command": "gitStatusTree.reveal",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == specialFolder)",
+          "group": "2_view@3"
+        },
+        {
+          "command": "gitStatusTree.terminal",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository)",
+          "group": "2_view@4"
+        },
+        {
+          "command": "gitStatusTree.rename",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "gitStatusTree.copyTo",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "gitStatusTree.moveTo",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_edit@3"
+        },
+        {
+          "command": "gitStatusTree.delete",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_edit@4"
+        },
+        {
+          "command": "gitStatusTree.copyPath",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository || viewItem == deletedFile || viewItem == specialFolder)",
+          "group": "4_path@1"
+        },
+        {
+          "command": "gitStatusTree.copyRelativePath",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository || viewItem == deletedFile || viewItem == specialFolder)",
+          "group": "4_path@2"
+        },
+        {
+          "submenu": "gitStatusTree.gitMenu",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == folder || viewItem == repository || viewItem == deletedFile || viewItem == specialFolder)",
+          "group": "5_git"
+        },
+        {
+          "command": "gitStatusTree.openToSide",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile)",
+          "group": "2_view@0"
+        },
+        {
+          "command": "gitStatusTree.showInOS",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository)",
+          "group": "2_view@5"
+        },
+        {
+          "command": "gitStatusTree.findInFolder",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository)",
+          "group": "2_view@6"
+        },
+        {
+          "command": "gitStatusTree.cut",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_clipboard@1"
+        },
+        {
+          "command": "gitStatusTree.copy",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_clipboard@2"
+        },
+        {
+          "command": "gitStatusTree.paste",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder || viewItem == repository || viewItem == plainRepository) && gitStatusTree.hasClipboard",
+          "group": "3_clipboard@3"
+        },
+        {
+          "command": "gitStatusTree.duplicate",
+          "when": "(view == gitStatusTree.files || view == gitStatusTree.explorer) && (viewItem == file || viewItem == plainFile || viewItem == folder || viewItem == plainFolder)",
+          "group": "3_clipboard@4"
+        }
+      ],
+      "gitStatusTree.gitMenu": [
+        {
+          "command": "gitStatusTree.stage",
+          "group": "1_index@1"
+        },
+        {
+          "command": "gitStatusTree.unstage",
+          "group": "1_index@2"
+        },
+        {
+          "command": "gitStatusTree.commit",
+          "group": "2_repository@1"
+        },
+        {
+          "command": "gitStatusTree.pull",
+          "group": "2_repository@2"
+        },
+        {
+          "command": "gitStatusTree.push",
+          "group": "2_repository@3"
+        },
+        {
+          "command": "gitStatusTree.fetch",
+          "group": "2_repository@0"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Status Tree",
+      "properties": {
+        "gitStatusTree.showIgnored": {
+          "type": "boolean",
+          "default": false,
+          "description": "%setting.showIgnored%"
+        },
+        "gitStatusTree.showStatusText": {
+          "type": "boolean",
+          "default": false,
+          "description": "%setting.showStatusText%"
+        },
+        "gitStatusTree.nativeDecorations.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "%setting.native.enabled%"
+        },
+        "gitStatusTree.nativeDecorations.showFolders": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%setting.native.showFolders%"
+        },
+        "gitStatusTree.nativeDecorations.showClean": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%setting.native.showClean%"
+        },
+        "gitStatusTree.nativeDecorations.badgeStyle": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "emoji"
+          ],
+          "default": "symbol",
+          "scope": "window",
+          "description": "%setting.native.badgeStyle%",
+          "enumDescriptions": [
+            "%setting.native.badgeStyle.symbol%",
+            "%setting.native.badgeStyle.emoji%"
+          ]
+        },
+        "gitStatusTree.nativeDecorations.colorSource": {
+          "type": "string",
+          "enum": [
+            "vscode",
+            "custom"
+          ],
+          "default": "vscode",
+          "scope": "window",
+          "description": "%setting.native.colorSource%",
+          "enumDescriptions": [
+            "%setting.native.colorSource.vscode%",
+            "%setting.native.colorSource.custom%"
+          ]
+        },
+        "gitStatusTree.fileIconStyle": {
+          "type": "string",
+          "enum": [
+            "status",
+            "combined"
+          ],
+          "default": "status",
+          "scope": "window",
+          "description": "%setting.fileIconStyle%",
+          "enumDescriptions": [
+            "%setting.fileIconStyle.status%",
+            "%setting.fileIconStyle.combined%"
+          ]
+        },
+        "gitStatusTree.showHiddenFiles": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%setting.showHiddenFiles%"
+        },
+        "gitStatusTree.compactFolders": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "%setting.compactFolders%"
+        },
+        "gitStatusTree.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%setting.autoReveal%"
+        },
+        "gitStatusTree.sortOrder": {
+          "type": "string",
+          "enum": [
+            "foldersFirst",
+            "filesFirst",
+            "name",
+            "type",
+            "status"
+          ],
+          "default": "foldersFirst",
+          "scope": "window",
+          "description": "%setting.sortOrder%",
+          "enumDescriptions": [
+            "%sort.foldersFirst%",
+            "%sort.filesFirst%",
+            "%sort.name%",
+            "%sort.type%",
+            "%sort.status%"
+          ]
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "gitStatusTree.clean",
+        "description": "%color.clean%",
+        "defaults": {
+          "dark": "#239957",
+          "light": "#13763D",
+          "highContrast": "#57DF89",
+          "highContrastLight": "#075E2F"
+        }
+      },
+      {
+        "id": "gitStatusTree.modified",
+        "description": "%color.modified%",
+        "defaults": {
+          "dark": "#E6AD36",
+          "light": "#9D6600",
+          "highContrast": "#FFD166",
+          "highContrastLight": "#694600"
+        }
+      },
+      {
+        "id": "gitStatusTree.mixed",
+        "description": "%color.mixed%",
+        "defaults": {
+          "dark": "#F18B45",
+          "light": "#B64B10",
+          "highContrast": "#FFC28C",
+          "highContrastLight": "#7F3100"
+        }
+      },
+      {
+        "id": "gitStatusTree.staged",
+        "description": "%color.staged%",
+        "defaults": {
+          "dark": "#56A7EF",
+          "light": "#1166A5",
+          "highContrast": "#92C9FF",
+          "highContrastLight": "#064D83"
+        }
+      },
+      {
+        "id": "gitStatusTree.added",
+        "description": "%color.added%",
+        "defaults": {
+          "dark": "#4BA2E8",
+          "light": "#1166A5",
+          "highContrast": "#92C9FF",
+          "highContrastLight": "#064D83"
+        }
+      },
+      {
+        "id": "gitStatusTree.conflict",
+        "description": "%color.conflict%",
+        "defaults": {
+          "dark": "#F05E6B",
+          "light": "#B91D35",
+          "highContrast": "#FF8290",
+          "highContrastLight": "#A30017"
+        }
+      },
+      {
+        "id": "gitStatusTree.untracked",
+        "description": "%color.untracked%",
+        "defaults": {
+          "dark": "#A6B2C3",
+          "light": "#5A6879",
+          "highContrast": "#DBE4F5",
+          "highContrastLight": "#344154"
+        }
+      },
+      {
+        "id": "gitStatusTree.deleted",
+        "description": "%color.deleted%",
+        "defaults": {
+          "dark": "#DD6874",
+          "light": "#B3263D",
+          "highContrast": "#FF9AA4",
+          "highContrastLight": "#9B152B"
+        }
+      },
+      {
+        "id": "gitStatusTree.renamed",
+        "description": "%color.renamed%",
+        "defaults": {
+          "dark": "#B398F0",
+          "light": "#7445B5",
+          "highContrast": "#DDC8FF",
+          "highContrastLight": "#523286"
+        }
+      },
+      {
+        "id": "gitStatusTree.ignored",
+        "description": "%color.ignored%",
+        "defaults": {
+          "dark": "#8F9BA9",
+          "light": "#667381",
+          "highContrast": "#DBE4F5",
+          "highContrastLight": "#45505E"
+        }
+      },
+      {
+        "id": "gitStatusTree.error",
+        "description": "%color.error%",
+        "defaults": {
+          "dark": "#F05E6B",
+          "light": "#B91D35",
+          "highContrast": "#FF8290",
+          "highContrastLight": "#A30017"
+        }
+      }
+    ],
+    "submenus": [
+      {
+        "id": "gitStatusTree.gitMenu",
+        "label": "Git",
+        "icon": "$(git-branch)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gitStatusTree.copy",
+        "key": "ctrl+c",
+        "mac": "cmd+c",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      },
+      {
+        "command": "gitStatusTree.cut",
+        "key": "ctrl+x",
+        "mac": "cmd+x",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      },
+      {
+        "command": "gitStatusTree.paste",
+        "key": "ctrl+v",
+        "mac": "cmd+v",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus && gitStatusTree.hasClipboard"
+      },
+      {
+        "command": "gitStatusTree.duplicate",
+        "key": "ctrl+d",
+        "mac": "cmd+d",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      },
+      {
+        "command": "gitStatusTree.rename",
+        "key": "f2",
+        "mac": "f2",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      },
+      {
+        "command": "gitStatusTree.delete",
+        "key": "delete",
+        "mac": "cmd+backspace",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      },
+      {
+        "command": "gitStatusTree.searchFiles",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "(focusedView == gitStatusTree.files || focusedView == gitStatusTree.explorer) && listFocus && !inputFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/git.js && node --check src/native.js && node --check src/file-icons.js && node --check src/tree-view.js && node --check src/actions.js && node --check src/extension.js",
+    "package": "npm exec --yes --package @vscode/vsce@4.1.1 -- vsce package --no-dependencies --allow-missing-repository"
+  },
+  "galleryBanner": {
+    "color": "#1E2935",
+    "theme": "dark"
+  }
+}

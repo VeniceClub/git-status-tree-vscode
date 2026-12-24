@@ -1,0 +1,35 @@
+name: Test and package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Automated tests (Node 22 / Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm test
+      - name: Build installable VSIX
+        run: npm run package -- --out git-status-tree-ci.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: git-status-tree-vsix
+          path: git-status-tree-ci.vsix
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,11 @@
+.vscode/**
+test/**
+scripts/**
+*.vsix
+*.zip
+.github/**
+docs/**
+.git/**
+.gitignore
+.gitattributes
+.editorconfig

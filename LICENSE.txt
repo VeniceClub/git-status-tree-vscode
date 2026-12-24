@@ -1,0 +1,2 @@
+Git Status Tree is provided to the recipient for use, modification and redistribution.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

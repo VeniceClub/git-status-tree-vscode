@@ -1,0 +1,39 @@
+# Dependencies and local caches
+node_modules/
+.npm/
+.npm-cache/
+.cache/
+.packaging-cache/
+
+# Build / release outputs
+dist/
+out/
+coverage/
+*.vsix
+*.zip
+*.log
+
+# Local OS files and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/launch.json
+
+# Temporary test workspaces
+/test/.repo-*/
+/test/.host-*/
+/test/.actions-*/
+/test/.plain-*/
+.vscode-test/
+.vscode-test-web/
+
+# Secrets and local credentials (never commit)
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
